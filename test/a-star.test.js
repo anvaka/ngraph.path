@@ -40,6 +40,28 @@ describe('aStar family', () => {
     expectPath(path, ['d', 'c', 'a']);
   });
 
+  it('returns aGreedy paths from target to source regardless of which side meets first', () => {
+    const graph = createGraph();
+    graph.addLink('a', 'b');
+    graph.addLink('b', 'c');
+    graph.addLink('c', 'd');
+
+    const finder = aGreedy(graph);
+    expectPath(finder.find('a', 'c'), ['c', 'b', 'a']);
+    expectPath(finder.find('a', 'd'), ['d', 'c', 'b', 'a']);
+    expectPath(finder.find('d', 'a'), ['a', 'b', 'c', 'd']);
+  });
+
+  it('keeps target-first order when the forward search meets a directed branch', () => {
+    const graph = createGraph();
+    graph.addLink('a', 'b');
+    graph.addLink('b', 'c');
+    graph.addLink('d', 'c');
+
+    const finder = aGreedy(graph, { oriented: true });
+    expectPath(finder.find('a', 'c'), ['c', 'b', 'a']);
+  });
+
   it('respects blocked links for aGreedy', () => {
     const graph = createGraph();
 
@@ -55,7 +77,7 @@ describe('aStar family', () => {
     });
     const path = pathFinder.find('a', 'd');
 
-    expectPath([...path].reverse(), ['d', 'c', 'a']);
+    expectPath(path, ['d', 'c', 'a']);
   });
 
   it('finds directed paths with aStar', () => {
