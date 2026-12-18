@@ -195,8 +195,8 @@ function aStarBi(graph, options) {
 
         var potentialLMin = otherSearchState.distanceToSource + cameFrom.distanceToSource;
         if (potentialLMin < lMin) {
-          minFrom = otherSearchState;
-          minTo = cameFrom
+          minFrom = currentOpener === BY_FROM ? cameFrom : otherSearchState;
+          minTo = currentOpener === BY_FROM ? otherSearchState : cameFrom;
           lMin = potentialLMin;
         }
         // we are done with this node.
