@@ -22,6 +22,37 @@ describe('aStar family', () => {
     expectPath(path, ['d', 'c', 'a']);
   });
 
+  it('stops aStar within the requested distance of the target', () => {
+    const graph = createGraph();
+    graph.addNode('start', { x: 0 });
+    graph.addNode('near', { x: 70 });
+    graph.addNode('target', { x: 100 });
+    graph.addLink('start', 'near');
+    graph.addLink('near', 'target');
+
+    const finder = aStar(graph, {
+      goalReached(node, target) {
+        return Math.abs(node.data.x - target.data.x) <= 50;
+      },
+    });
+
+    expectPath(finder.find('start', 'target'), ['near', 'start']);
+    expectPath(finder.find('near', 'target'), ['near']);
+    expectPath(aStar(graph).find('start', 'target'), ['target', 'near', 'start']);
+  });
+
+  it('does not accept an unreachable goal behind a blocked link', () => {
+    const graph = createGraph();
+    graph.addLink('a', 'b');
+
+    const finder = aStar(graph, {
+      blocked: () => true,
+      goalReached: (node) => node.id === 'b',
+    });
+
+    expectPath(finder.find('a', 'b'), []);
+  });
+
   it('respects blocked links for aStar', () => {
     const graph = createGraph();
 

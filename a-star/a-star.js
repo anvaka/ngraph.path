@@ -36,6 +36,7 @@ function aStarPathSearch(graph, options) {
   // whether traversal should be considered over oriented graph.
   var oriented = options.oriented;
 
+  var goal = options.goalReached;
   var blocked = options.blocked;
   if (!blocked) blocked = defaultSettings.blocked;
 
@@ -86,7 +87,7 @@ function aStarPathSearch(graph, options) {
 
     while (openSet.length > 0) {
       cameFrom = openSet.pop();
-      if (goalReached(cameFrom, to)) return reconstructPath(cameFrom);
+      if (goalReached(cameFrom, to, goal)) return reconstructPath(cameFrom);
 
       // no need to visit this node anymore
       cameFrom.closed = true;
@@ -139,8 +140,9 @@ aStarPathSearch.l1 = heuristics.l1;
 
 export default aStarPathSearch;
 
-function goalReached(searchState, targetNode) {
-  return searchState.node === targetNode;
+function goalReached(searchState, targetNode, goal) {
+  if (!goal) return searchState.node === targetNode;
+  return searchState.distanceToSource < Infinity && goal(searchState.node, targetNode);
 }
 
 function reconstructPath(searchState) {
