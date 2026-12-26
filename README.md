@@ -88,6 +88,12 @@ let foundPath = pathFinder.find(fromNodeId, toNodeId);
 
 Example above works for any graph, and it's equivalent to unweighted [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm).
 
+By default, `aStar` stops at the exact target. To stop within 50 pixels on a line,
+pass `goalReached: (node, target) => Math.abs(node.data.x - target.data.x) <= 50`
+for nodes with an `x` coordinate in their data. The target must still exist.
+Use the default zero heuristic or a lower bound on the distance to the nearest
+acceptable node.
+
 ## Weighted graph
 
 Let's say we have the following graph:

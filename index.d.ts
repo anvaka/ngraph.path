@@ -13,11 +13,15 @@ export interface PathFinderOptions<NodeData, LinkData> {
     blocked?: (from: Node<NodeData>, to: Node<NodeData>, link: Link<LinkData>) => boolean;
 }
 
+export interface AStarOptions<NodeData, LinkData> extends PathFinderOptions<NodeData, LinkData> {
+    goalReached?: (node: Node<NodeData>, target: Node<NodeData>) => boolean;
+}
+
 export interface PathFinder<NodeData> {
     find: (from: NodeId, to: NodeId) => Node<NodeData>[];
 }
 
-export function aStar<NodeData, LinkData>(graph: Graph<NodeData, LinkData>, options?: PathFinderOptions<NodeData, LinkData>): PathFinder<NodeData>;
+export function aStar<NodeData, LinkData>(graph: Graph<NodeData, LinkData>, options?: AStarOptions<NodeData, LinkData>): PathFinder<NodeData>;
 
 export function aGreedy<NodeData, LinkData>(graph: Graph<NodeData, LinkData>, options?: PathFinderOptions<NodeData, LinkData>): PathFinder<NodeData>;
 
