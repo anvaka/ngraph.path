@@ -107,12 +107,6 @@ function aStarPathSearch(graph, options) {
         // Already processed this node.
         return;
       }
-      if (otherSearchState.open === 0) {
-        // Remember this node.
-        openSet.push(otherSearchState);
-        otherSearchState.open = 1;
-      }
-
       if (blocked(otherNode, cameFrom.node, link)) {
         // Path is blocked. Ignore this route
         return;
@@ -129,7 +123,12 @@ function aStarPathSearch(graph, options) {
       otherSearchState.distanceToSource = tentativeDistance;
       otherSearchState.fScore = tentativeDistance + heuristic(otherSearchState.node, to);
 
-      openSet.updateItem(otherSearchState.heapIndex);
+      if (otherSearchState.open === 0) {
+        openSet.push(otherSearchState);
+        otherSearchState.open = 1;
+      } else {
+        openSet.updateItem(otherSearchState.heapIndex);
+      }
     }
   }
 }

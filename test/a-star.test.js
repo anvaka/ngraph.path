@@ -40,6 +40,20 @@ describe('aStar family', () => {
     expectPath(path, ['d', 'c', 'a']);
   });
 
+  it('returns no path when the only link to the target is blocked', () => {
+    const graph = createGraph();
+    graph.addLink('a', 'b', { weight: 2 });
+    const last = graph.addLink('b', 'c', { weight: 3, blocked: true });
+    const pathFinder = aStar(graph, {
+      blocked: (_, __, link) => link.data.blocked,
+      distance: (_, __, link) => link.data.weight,
+    });
+
+    expect(pathFinder.find('a', 'c')).toEqual([]);
+    last.data.blocked = false;
+    expectPath(pathFinder.find('a', 'c'), ['c', 'b', 'a']);
+  });
+
   it('respects blocked links for aGreedy', () => {
     const graph = createGraph();
 
